@@ -225,7 +225,7 @@ table.ut td,table.ut th{overflow:hidden;text-overflow:ellipsis;white-space:nowra
 </style><style>
 .ph{aspect-ratio:1/1;border-radius:var(--r-s);overflow:hidden;background:var(--bg2);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:var(--fs-s);border:1px solid var(--bd);cursor:zoom-in;position:relative}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
-#lay .rh{position:absolute;background:transparent;transition:background .15s ease,box-shadow .15s ease}
+#lay .rh{position:absolute;background:transparent;transition:background .15s ease,box-shadow .15s ease,opacity .15s ease}
 #lay .rh.has{cursor:pointer}
 #lay .rh.st-free{background:rgba(22,163,74,.13)}
 #lay .rh.st-free:hover,#lay .rh.st-free.sel{background:rgba(22,163,74,.26)}
@@ -235,10 +235,17 @@ table.ut td,table.ut th{overflow:hidden;text-overflow:ellipsis;white-space:nowra
 #lay .rh.st-busy:hover,#lay .rh.st-busy.sel{background:rgba(220,38,38,.26)}
 #lay .rh.has:hover{box-shadow:inset 0 0 0 2px rgba(37,99,235,.45)}
 #lay .rh.sel,#lay .rh.sel:hover{box-shadow:inset 0 0 0 2px var(--ac)}
-.fpb{position:absolute;transform:translate(calc(-100% - 4px),4px);pointer-events:none;font-size:var(--fs-2xs);font-weight:700;line-height:1.1;padding:2px 5px;border-radius:999px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(15,23,42,.2);white-space:nowrap}
+#lay .rh.hit{background:rgba(37,99,235,.26);box-shadow:inset 0 0 0 2.5px var(--ac);z-index:2}
+#lay .rh.hit:hover,#lay .rh.hit.sel{background:rgba(37,99,235,.36);box-shadow:inset 0 0 0 3px var(--ac-d)}
+#lay .rh.dim{background:rgba(15,23,42,.08);opacity:.4;box-shadow:none}
+#lay .rh.dim:hover{opacity:.75;box-shadow:inset 0 0 0 2px rgba(37,99,235,.35)}
+#lay .rh.dim.sel{opacity:.85;box-shadow:inset 0 0 0 2px var(--ac)}
+.fpb{position:absolute;transform:translate(calc(-100% - 4px),4px);pointer-events:none;font-size:var(--fs-2xs);font-weight:700;line-height:1.1;padding:2px 5px;border-radius:999px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(15,23,42,.2);white-space:nowrap;transition:opacity .15s ease}
 .fpb.free{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
 .fpb.na{background:var(--warn-bg);color:var(--warn-d);border-color:var(--warn-bd)}
 .fpb.busy{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-bd)}
+.fpb.hit{background:var(--ac);color:var(--acx);border-color:var(--ac-d);z-index:3}
+.fpb.dim{opacity:.25}
 .fplg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px;padding:6px 12px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-l);font-size:var(--fs-s);color:var(--tx)}
 .fplg>span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .fplg i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--bd2)}
@@ -256,6 +263,9 @@ table.ut td,table.ut th{overflow:hidden;text-overflow:ellipsis;white-space:nowra
 .mplist{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .mprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);flex-wrap:wrap}
 .mprow:first-of-type{border-top:0}
+.mprow.hit{background:var(--ac-bg);padding:8px 10px;border-radius:var(--r-s);border-left:3px solid var(--ac);margin:2px 0}
+.mprow.hit+.mprow.hit{margin-top:4px;border-top:0}
+.mpsep{font-size:var(--fs-xs);font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.3px;padding:10px 0 4px;border-top:1px solid var(--bd);margin-top:6px}
 .mpinfo{flex:1 1 170px;min-width:0;display:flex;flex-direction:column;gap:4px}
 .mpname{font-weight:700;font-size:var(--fs-m);line-height:1.3}
 .mprow>button{height:var(--h-s);padding:0 12px;font-size:var(--fs-s);font-weight:700;flex:none}
@@ -314,7 +324,7 @@ table.ut td,table.ut th{overflow:hidden;text-overflow:ellipsis;white-space:nowra
 @media(max-width:640px){.rhd{flex-direction:column}.rph{flex:none;width:100%;aspect-ratio:4/3}.zo .zb{width:38px;height:38px;font-size:var(--fs-2xl)}.zo .zr{gap:6px}}
 #top{position:sticky;top:0;z-index:9}@media(max-width:640px),(max-height:650px){#top{position:static}nav{position:sticky;top:0;z-index:9}}
 @media(min-width:1380px){header{flex-wrap:nowrap}h1{flex-wrap:nowrap;gap:14px;white-space:nowrap}header #who{flex-wrap:nowrap;gap:6px;font-size:var(--fs-b);white-space:nowrap}header button{font-size:var(--fs-m);padding:7px 11px}}
-#top{box-shadow:0 3px 10px rgba(15,23,42,.08)}#tool:empty{display:none}#tool{background:var(--bg);border-bottom:1px solid var(--bd)}.ivtop{max-width:1100px;margin:0 auto;padding:9px 16px}
+#top{box-shadow:0 3px 10px rgba(15,23,42,.08)}#tool:empty{display:none}#tool{background:var(--bg);border-bottom:1px solid var(--bd)}.ivtop{max-width:1100px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:8px}.ivtop input{flex:1 1 auto;min-width:0;margin:0}.ivtop button{height:var(--h-b);padding:0 14px;font-size:var(--fs-m);font-weight:600;white-space:nowrap;flex:none}
 /* compact header: the logo row scrolls away, the menu rows stay; a small brand and the user name appear in the menu row */
 .nbrand,.nuser{display:none}html.mini .nbrand{display:inline-flex;align-items:center;padding:0 16px 0 6px;margin-right:4px;border-right:1px solid var(--bd);cursor:pointer;align-self:center;height:28px}html.mini .nuser{display:inline-flex;align-items:center;gap:8px;margin-left:auto;align-self:center;color:var(--brand);font-size:var(--fs-m);padding-right:8px}html.mini .nuser button{font-size:var(--fs-m);font-weight:600;padding:5px 10px;border:1px solid var(--bd);border-radius:var(--r-s);background:var(--card);color:var(--tx);margin:0}
 nav{align-items:stretch}@media(max-width:640px){html.mini .nbrand,html.mini .nuser{display:none}}
@@ -485,7 +495,7 @@ let PEND=[],PDEL=new Set();
 function pendApply(){const ids=new Set(ALLR.map(x=>x.id));PEND.forEach(p=>{if(!ids.has(p.id))ALLR.push(p)});if(PDEL.size)ALLR=ALLR.filter(x=>!PDEL.has(x.id));RS=ALLR}
 function applyS(r){saveState(r);CALL=r.calLink||'';CALL2=r.calLink2||'';EV=r.ev||[];GCN=r.gcn||0;myGc=r.me.gc||'';CUT=r.cut||'';POSL=r.positions||POSL;ROOMSC=r.rooms||ROOMSC;VER=r.ver||'';ALLR=ALLR.filter(x=>CUT&&(x.ed||x.date)<CUT).concat(r.rs||[]);EQ=r.eq||[];RS=ALLR;INQ=r.inq||[];USERS=r.users||[];myName=r.me.name;myPh=r.me.phone||'';myEm=r.me.email||'';myAff=r.me.aff||'';myObs=!!r.me.obs;myId=r.me.key;isAdmin=r.me.role=='admin';if(!EQ.find(x=>x.id==st.eq))st.eq=EQ[0]?EQ[0].id:null;pendApply()}
 async function call(fn,...a){const t0=performance.now(),r=await API(fn,TOKEN,...a)||{};if(r.tm){PERF.save={fn,ms:performance.now()-t0,tm:r.tm};setTimeout(perfShow,0)}if(r.auth){setTok('');myId=myName='';isAdmin=false;resetData();st.am=bad('Please log in again.')}else if(r.me)applyS(r);else if(r.state)applyS(r.state);return r}
-var sv='home',ROOMSC=[],LOCSIG='',POSL=['Researcher','Research Professor'];const st={ke:{},iv:{},im:'',rv:{},fv:{},fm:'',mode:'li',au:'',ap:'',am:'',pm:'',v:'home',eqMode:lsGet('eqmode')=='layout'?'layout':'list',q:'',lst:'',hq:'',mapR:'',uq:'',eqq:'',iqf:'all',addEqOpen:false,eq:null,date:'',ws:td(),s:9,e:10,msg:'',modal:null,anc:null,gcs:lsGet('gcal_skip')==='1',hnf:lsGet('hnt_fold')==='1'};
+var sv='home',ROOMSC=[],LOCSIG='',POSL=['Researcher','Research Professor'];const st={ke:{},iv:{},im:'',rv:{},fv:{},fm:'',mode:'li',au:'',ap:'',am:'',pm:'',v:'home',eqMode:lsGet('eqmode2')=='list'?'list':'layout',q:'',lst:'',hq:'',mapR:'',uq:'',eqq:'',iqf:'all',addEqOpen:false,eq:null,date:'',ws:td(),s:9,e:10,msg:'',modal:null,anc:null,gcs:lsGet('gcal_skip')==='1',hnf:lsGet('hnt_fold')==='1'};
 const hr=h=>String(h).padStart(2,'0')+':00',cur=()=>EQ.find(x=>x.id==st.eq)||EQ[0],eqRes=e=>RS.filter(r=>r.eq==e.id);
 const mine=()=>RS.filter(r=>r.u==myId).map(({u:a,name:b,...x})=>x),dl=d=>d+' ('+W[new Date(d+'T00:00:00').getDay()]+')';
 const fmtT=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+' KST'};
@@ -511,7 +521,7 @@ const slotBar=(e,mini)=>{const n=+e.slots||0;if(!n||e.st!='Available')return'';c
  return mini?chips:`<div class="dst"><div class="dsh">Slots today</div>${chips}</div>`};
 function listHTML(){const q=st.q.trim().toLowerCase(),f=st.lst||'';
 if(!EQ.length)return'<p class="mut">No equipment registered.</p>';
-const L=EQ.filter(e=>(!q||((e.name||'')+' '+(e.model||'')+' '+(e.loc||'')).toLowerCase().includes(q))&&(!f||nowSt(e).k==f));
+const L=EQ.filter(e=>eqMatch(e,q)&&(!f||nowSt(e).k==f));
 if(!L.length){const msg=q?`No equipment matches &ldquo;${esc(st.q.trim())}&rdquo;.`:`No ${f=='free'?'free':f=='busy'?'in-use':'unavailable'} equipment right now.`;return`<div class="lempty"><span class="mut">${msg}</span><button data-a="lclr">Clear filter</button></div>`}
 const G={};L.forEach(e=>{const k=(e.loc&&e.loc!='-')?e.loc:'No room';(G[k]=G[k]||[]).push(e)});
 const num=k=>{const m=k.match(/\d{3,4}/);return m?+m[0]:99999};
@@ -643,29 +653,43 @@ const it=(n,lab,act,id)=>`<button class="hna${n?' on':''}" data-a="${act}" data-
 out+=`<div class="card hneed"><div class="hsh"><h3>Needs attention</h3><span class="mut">administrators only</span></div><div class="hnas">${it(nU,'account'+(nU==1?'':'s')+' waiting for approval','hmt','usr')}${it(nI,'open inquir'+(nI==1?'y':'ies'),'hmt','inq')}</div>${(()=>{const O=INQ.filter(q=>q.st=='open').sort((a,b)=>b.t-a.t);return O.length?`<div class="hinq">${O.slice(0,3).map(q=>`<button class="hr hiq" data-a="hmt" data-id="inq"><span class="hrw">${esc((x=>{const d=x.slice(0,10);return(d==T0?'Today':d==add(T0,-1)?'Yesterday':DW[new Date(d+'T00:00:00Z').getUTCDay()]+' '+(+d.slice(5,7))+'/'+(+d.slice(8)))+' '+x.slice(11,16)})(fmtT(q.t)))}</span><span class="hrt">${esc(q.s)}<span class="mut">${esc(q.from+' · '+(q.eqn||''))}</span><span class="hiqm">${esc(q.m)}</span></span></button>`).join('')}${O.length>3?`<div class="hmore mut">+${O.length-3} more in Manage › Inquiries</div>`:''}</div>`:''})()}</div>`}
 return out+'</div>'}
 /* floor-plan room -> the room name used everywhere else (List, location drop-down) */
-const eqSwitch=extra=>`<div class="eqbar"><div class="t3 eqsw" role="tablist" aria-label="Equipment view"><button class="${st.v=='list'?'on':''}" data-a="eqm" data-id="list" role="tab" aria-selected="${st.v=='list'}">List</button><button class="${st.v=='layout'?'on':''}" data-a="eqm" data-id="layout" role="tab" aria-selected="${st.v=='layout'}">Map</button></div>${extra||''}</div>`;
+const eqSwitch=extra=>`<div class="eqbar"><div class="t3 eqsw" role="tablist" aria-label="Equipment view"><button class="${st.v=='layout'?'on':''}" data-a="eqm" data-id="layout" role="tab" aria-selected="${st.v=='layout'}">Map</button><button class="${st.v=='list'?'on':''}" data-a="eqm" data-id="list" role="tab" aria-selected="${st.v=='list'}">List</button></div>${extra||''}</div>`;
 const fpName=(k,lab)=>{const n=k=='yellow'||k=='white'?'2206':k,L=ROOMSC.filter(r=>r.split(' ')[1]==n),hit=L.length==1?L[0]:L.find(r=>r.toLowerCase().includes(k));return (hit||lab).replace(/^BOIC\s+/,'')};
+const fpLabel=k=>{const m=FPR.find(x=>x[0]==k);return m?fpName(m[0],m[1])+' '+m[1]:''};
+const eqMatch=(e,q)=>{if(!q)return true;return((e.name||'')+' '+(e.model||'')+' '+(e.loc||'')+' '+eqKeys(e).map(fpLabel).join(' ')).toLowerCase().includes(q)};
 const isTouch=()=>matchMedia('(pointer:coarse),(max-width:900px)').matches;
-function mapByRoom(){const by={};EQ.forEach(e=>eqKeys(e).forEach(k=>(by[k]=by[k]||[]).push(e)));return by}
-function mapPanelHTML(k,by){by=by||mapByRoom();const mr=k?FPR.find(x=>x[0]==k):null,L=mr?(by[mr[0]]||[]):[];
+function mapData(){const by={},mby={},q=st.q.trim().toLowerCase();EQ.forEach(e=>{const ok=eqMatch(e,q);eqKeys(e).forEach(k=>{(by[k]=by[k]||[]).push(e);if(ok)(mby[k]=mby[k]||[]).push(e)})});const hits=FPR.filter(([k])=>(mby[k]||[]).length>0).map(([k])=>k);return{by,mby,q,hits}}
+function mapPanelHTML(k,d){d=d||mapData();const{by,mby,q,hits}=d;
+if(q&&!hits.length)return`<div class="mpempty"><div>No matching equipment found.</div><button type="button" data-a="qclr" style="margin-top:10px">Clear search</button></div>`;
+const mr=k?FPR.find(x=>x[0]==k):null,L=mr?(by[mr[0]]||[]):[];
 if(!mr||!L.length)return`<div class="mpempty">Click a room on the floor plan to see its equipment and reserve directly.</div>`;
-const S=L.map(nowSt),fr=S.filter(s=>s.k=='free').length,na=S.filter(s=>s.k=='na').length;
-const sum=`${fr} of ${L.length} free now`+(na?` &middot; ${na} unavailable`:'');
-return`<div class="mphead"><div><h3>${esc(fpName(mr[0],mr[1]))}</h3><div class="mut" style="font-size:var(--fs-s)">${sum}</div></div><div class="mpact"><button data-a="rgo2" data-id="${mr[0]}">View in List &rarr;</button></div></div><div class="mplist">${L.map(e=>`<div class="mprow"><div class="mpinfo"><div class="mpname">${esc(e.name)}</div><div class="nsr">${nowBadge(e)}</div>${dayBar(e,1)||slotBar(e,1)}</div><button class="p" data-a="go" data-id="${e.id}">${myObs?'View':'Reserve'}</button></div>`).join('')}</div>`}
-function setMapRoom(k){if(k==st.mapR)return;st.mapR=k;const p=$('#mapp');if(p){p.innerHTML=mapPanelHTML(k);const l=p.querySelector('.mplist');if(l)l.scrollTop=0}document.querySelectorAll('#lay .rh').forEach(el=>el.classList.toggle('sel',el.dataset.id==k))}
-function layoutHTML(){const by=mapByRoom(),W=2125,H=1670,OX=-5,OY=15;
-if(!st.mapR||!(by[st.mapR]||[]).length){const first=FPR.find(([k])=>(by[k]||[]).length);st.mapR=first?first[0]:''}
+const mL=q?(mby[mr[0]]||[]):L,mIds=new Set(mL.map(e=>e.id)),rest=q?L.filter(e=>!mIds.has(e.id)):[];
+const S=(q&&mL.length?mL:L).map(nowSt),fr=S.filter(s=>s.k=='free').length,na=S.filter(s=>s.k=='na').length;
+const sum=q?(mL.length?`${mL.length} match${mL.length==1?'':'es'} &middot; ${fr} of ${mL.length} free now`:`No matches in this room &middot; ${L.length} total`):`${fr} of ${L.length} free now`+(na?` &middot; ${na} unavailable`:'');
+const row=(e,hi)=>`<div class="mprow${hi?' hit':''}"><div class="mpinfo"><div class="mpname">${esc(e.name)}</div><div class="nsr">${nowBadge(e)}</div>${dayBar(e,1)||slotBar(e,1)}</div><button class="p" data-a="go" data-id="${e.id}">${myObs?'View':'Reserve'}</button></div>`;
+const body=q&&mL.length?mL.map(e=>row(e,true)).join('')+(rest.length?`<div class="mpsep">Other equipment in this room (${rest.length})</div>`+rest.map(e=>row(e,false)).join(''):''):L.map(e=>row(e,false)).join('');
+return`<div class="mphead"><div><h3>${esc(fpName(mr[0],mr[1]))}</h3><div class="mut" style="font-size:var(--fs-s)">${sum}</div></div><div class="mpact"><button data-a="rgo2" data-id="${mr[0]}">View in List &rarr;</button></div></div><div class="mplist">${body}</div>`}
+function setMapRoom(k){if(k==st.mapR)return;st.mapR=k;const d=mapData(),p=$('#mapp');if(p){p.innerHTML=mapPanelHTML(k,d);const l=p.querySelector('.mplist');if(l)l.scrollTop=0}document.querySelectorAll('#lay .rh').forEach(el=>el.classList.toggle('sel',el.dataset.id==k))}
+function syncMapSearch(){const d=mapData(),{by,mby,q,hits}=d;
+if(q){if(!hits.length)st.mapR='';else if(!st.mapR||!(mby[st.mapR]||[]).length)st.mapR=hits[0]}
+else if(!st.mapR||!(by[st.mapR]||[]).length){const first=FPR.find(([k])=>(by[k]||[]).length);st.mapR=first?first[0]:''}
+document.querySelectorAll('#lay .rh.has').forEach(el=>{const k=el.dataset.id,isHit=!!q&&(mby[k]||[]).length>0,isDim=!!q&&!isHit;el.classList.toggle('hit',isHit);el.classList.toggle('dim',isDim);el.classList.toggle('sel',st.mapR==k)});
+document.querySelectorAll('#lay .fpb[data-k]').forEach(el=>{const k=el.dataset.k,L=by[k]||[],mL=mby[k]||[],isHit=!!q&&mL.length>0,isDim=!!q&&!isHit;el.classList.toggle('hit',isHit);el.classList.toggle('dim',isDim);if(isHit){el.textContent=String(mL.length)}else{const fr=L.map(nowSt).filter(s=>s.k=='free').length;el.textContent=fr+'/'+L.length}});
+const p=$('#mapp');if(p){p.innerHTML=mapPanelHTML(st.mapR,d);const l=p.querySelector('.mplist');if(l)l.scrollTop=0}}
+function layoutHTML(){const d=mapData(),{by,mby,q,hits}=d,W=2125,H=1670,OX=-5,OY=15;
+if(q){if(!hits.length)st.mapR='';else if(!st.mapR||!(mby[st.mapR]||[]).length)st.mapR=hits[0]}
+else if(!st.mapR||!(by[st.mapR]||[]).length){const first=FPR.find(([k])=>(by[k]||[]).length);st.mapR=first?first[0]:''}
 let bdgs='';
-const hs=FPR.map(([k,lab,P])=>{const L=by[k]||[],S=L.map(nowSt);
+const hs=FPR.map(([k,lab,P])=>{const L=by[k]||[],mL=mby[k]||[],S=L.map(nowSt),isHit=!!q&&mL.length>0,isDim=!!q&&L.length>0&&!isHit;
 const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
 const pc=(v,a,b)=>((v-a)/(b-a)*100).toFixed(2)+'%';
 const clip='polygon('+P.map(p=>pc(p[0],x0,x1)+' '+pc(p[1],y0,y1)).join(',')+')';
 let rSt='';
 if(L.length){const fr=S.filter(s=>s.k=='free').length,na=S.filter(s=>s.k=='na').length;rSt=na?'na':fr?'free':'busy';
-bdgs+=`<span class="fpb ${rSt}" style="left:${((x1-OX)/W*100).toFixed(3)}%;top:${((y0-OY)/H*100).toFixed(3)}%" aria-hidden="true">${fr}/${L.length}</span>`}
-return`<div class="rh${L.length?' has st-'+rSt:''}${st.mapR==k?' sel':''}" style="left:${((x0-OX)/W*100).toFixed(3)}%;top:${((y0-OY)/H*100).toFixed(3)}%;width:${((x1-x0)/W*100).toFixed(3)}%;height:${((y1-y0)/H*100).toFixed(3)}%;clip-path:${clip}"${L.length?` data-a="rgo" data-id="${k}"`:''} aria-label="${esc(fpName(k,lab))}"></div>`}).join('');
-const leg=`<div class="fplg" style="margin:0;flex:1 1 auto"><span><i class="free"></i>Available</span><span><i class="na"></i>Maintenance / Unavailable</span><span><i class="busy"></i>All in use</span><span class="mut" style="margin-left:auto;font-weight:400">Badge = free / total</span></div>`;
-return`${eqSwitch(leg)}<div class="mpw"><div id="lay" class="mpmap"><div style="position:relative;width:100%;aspect-ratio:2125/1670;line-height:0"><img src="${FPIMG}" alt="Laboratory floor plan" draggable="false" style="display:block;width:100%;height:auto;user-select:none">${hs}${bdgs}</div></div><div class="mpside"><aside id="mapp" class="card" aria-label="Room equipment details">${mapPanelHTML(st.mapR,by)}</aside></div></div><p class="mut" style="margin:10px 0 0;font-size:var(--fs-s)">Click or tap a room to view its equipment on the side panel and reserve directly.</p>`}
+bdgs+=`<span class="fpb ${rSt}${isHit?' hit':''}${isDim?' dim':''}" data-k="${k}" style="left:${((x1-OX)/W*100).toFixed(3)}%;top:${((y0-OY)/H*100).toFixed(3)}%" aria-hidden="true">${isHit?mL.length:fr+'/'+L.length}</span>`}
+return`<div class="rh${L.length?' has st-'+rSt:''}${isHit?' hit':''}${isDim?' dim':''}${st.mapR==k?' sel':''}" style="left:${((x0-OX)/W*100).toFixed(3)}%;top:${((y0-OY)/H*100).toFixed(3)}%;width:${((x1-x0)/W*100).toFixed(3)}%;height:${((y1-y0)/H*100).toFixed(3)}%;clip-path:${clip}"${L.length?` data-a="rgo" data-id="${k}"`:''} aria-label="${esc(fpName(k,lab))}"></div>`}).join('');
+const leg=`<div class="fplg" style="margin:0;flex:1 1 auto"><span><i class="free"></i>Available</span><span><i class="na"></i>Maintenance / Unavailable</span><span><i class="busy"></i>All in use</span></div>`;
+return`${eqSwitch(leg)}<div class="mpw"><div id="lay" class="mpmap"><div style="position:relative;width:100%;aspect-ratio:2125/1670;line-height:0"><img src="${FPIMG}" alt="Laboratory floor plan" draggable="false" style="display:block;width:100%;height:auto;user-select:none">${hs}${bdgs}</div></div><div class="mpside"><aside id="mapp" class="card" aria-label="Room equipment details">${mapPanelHTML(st.mapR,d)}</aside></div></div><p class="mut" style="margin:10px 0 0;font-size:var(--fs-s)">Click or tap a room to view its equipment on the side panel and reserve directly.</p>`}
 const CATS={sem:['Seminar','#16a34a','rgba(22,163,74,.16)'],edu:['Education','#2563eb','rgba(37,99,235,.16)'],inst:['Installation','#d97706','rgba(245,158,11,.24)']},cat=c=>CATS[c]||['Uncategorized','#94a3b8','rgba(148,163,184,.22)'];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],o2=n=>String(n).padStart(2,'0');
 const optS=(a,v)=>a.map(([k,l])=>`<option value="${k}" ${k==v?'selected':''}>${l}</option>`).join('');
@@ -901,11 +925,11 @@ function render(){RKEY=hourKey();const me=!!myId,oldGw=document.querySelector('.
 if((st.v=='admin'||st.v=='all')&&!isAdmin)st.v='home';if(!V[st.v])st.v='home';
 /* single-row main nav: Home | Equipment | Calendar | Manage (admins) */
 const GRP={home:'home',layout:'equip',list:'equip',reserve:'equip',mine:'',cal:'cal',admin:'manage'},g=GRP[st.v]||'';
-if(st.v=='list'||st.v=='layout'){st.eqMode=st.v;lsSet('eqmode',st.v)}
+if(st.v=='list'||st.v=='layout'){st.eqMode=st.v;lsSet('eqmode2',st.v)}
 const nI=INQ.filter(q=>q.st=='open').length,nU=USERS.filter(u=>u.status=='pending').length;
-const mains=[['home','Home','home'],['equip','Equipment',st.eqMode||'list'],['cal','Calendar','cal']];if(isAdmin)mains.push(['manage','Manage','admin']);
+const mains=[['home','Home','home'],['equip','Equipment',st.eqMode||'layout'],['cal','Calendar','cal']];if(isAdmin)mains.push(['manage','Manage','admin']);
 $('#nav').innerHTML=!me?'':'<span class="nbrand" data-a="tab" data-id="home" title="Home"><img src="'+KBMARK+'" alt="K-BIGHEART"></span>'+mains.map(t=>`<button class="${g==t[0]?'on':''}" data-a="tab" data-id="${t[2]}">${t[1]}${t[0]=='manage'&&nI+nU?' <span class="nbn">'+(nI+nU)+'</span>':''}</button>`).join('')+`<span class="nuser">${UM}</span>`;
-$('#sub').innerHTML='';$('#sub').style.display='none';document.body.classList.toggle('nosub',me);$('#tool').innerHTML=me&&!err&&ld.a&&st.v=='list'?`<div class="ivtop"><input id="q" type="search" aria-label="Search equipment" placeholder="Search name, model, location" value="${esc(st.q)}" style="width:100%;margin:0"></div>`:'';
+$('#sub').innerHTML='';$('#sub').style.display='none';document.body.classList.toggle('nosub',me);$('#tool').innerHTML=me&&!err&&ld.a&&(st.v=='list'||st.v=='layout')?`<div class="ivtop"><input id="q" type="search" aria-label="Search equipment or room" placeholder="Search equipment or room..." value="${esc(st.q)}"><button id="qclr" type="button" data-a="qclr" style="${st.q?'':'display:none'}">Clear</button></div>`:'';
 let mh;try{mh=err?`<p class="bad">${err}</p>`:!ld.a?'<p class="mut">Loading…</p>':!me?authHTML():V[st.v]()+(st.modal?modalHTML():'')}catch(x){console.error(x);st.modal=null;mh=`<div class="card" style="margin-top:14px"><b class="bad">This page could not be shown.</b><div class="mut" style="margin:6px 0">Please send a screenshot of this box to the administrator. Other tabs still work.</div><pre style="white-space:pre-wrap;font-size:var(--fs-xs);background:#f6f7f9;padding:8px;border-radius:var(--r-s)">${esc(st.v+'/'+(st.mt||'')+': '+(x&&x.message)+'\n'+((x&&x.stack)||'').split('\n').slice(0,4).join('\n'))}</pre></div>`}
 $('#main').innerHTML=mh+'<div class="pgf">'+(me?'<button class="lk" data-a="fb">Help &amp; feedback</button>':'')+'<div class="cpy">&copy; 2026 Beomsang Kim. All rights reserved.</div></div>';cbxAll();fitModal();if(st.v!=sv){sv=st.v;scrollTo(0,0)}const eqCur=cur(),gk=me&&ld.a&&!err&&st.v=='reserve'&&eqCur&&!eqCur.slots?eqCur.id+'|'+st.ws:'';const gw=document.querySelector('.gw');if(gw&&gk){if(gk!==gKey){const fh=gFocusH!=null?gFocusH:8;gFocusH=null;const tr=gw.querySelector('tbody tr[data-h="'+fh+'"]'),th=gw.querySelector('thead');if(tr){const gwr=gw.getBoundingClientRect(),trr=tr.getBoundingClientRect(),thh=th?th.getBoundingClientRect().height:0;gw.scrollTop=Math.max(0,gw.scrollTop+(trr.top-gwr.top)-thh)}}else if(prevSc){gw.scrollTop=prevSc.t;gw.scrollLeft=prevSc.l}}else gFocusH=null;gKey=gk;updateRbar();placeNowLine();if(st.rf&&st.v=='list'){const k=st.rf;st.rf=null;const x=document.querySelector('[data-rk~="'+k+'"]');if(x){x.scrollIntoView({block:'start'});window.scrollBy(0,-(fixH()+12));x.classList.add('rmf');setTimeout(()=>x.classList.remove('rmf'),2500)}}else if(st.rf)st.rf=null}
 function bzShow(on){try{let b=document.getElementById('bz');if(!b){b=document.createElement('div');b.id='bz';b.textContent='Saving...';document.body.appendChild(b)}b.style.display=on?'block':'none'}catch(e){}}
@@ -913,8 +937,8 @@ async function run(f){if(busy)return;busy=true;document.body.style.cursor='progr
 function check(){const e=cur();if(!st.date)return'Select a time on the grid first.';if(e.st!='Available')return'This equipment is not available for reservation.';if(atMs(st.date,st.s)+36e5<=Date.now())return'You cannot reserve a time that has already passed.';const S=atMs(st.date,st.s),E=selE();if(!(E>S))return'Select a time on the grid first.';if(E-S>14*864e5)return'A reservation can be at most 14 days long.';if(eqRes(e).some(r=>S<rE(r)&&E>rS(r)))return'That time is already reserved.';return''}
 document.addEventListener('click',ev=>{document.querySelectorAll('details.umenu[open]').forEach(d=>{if(!d.contains(ev.target)||ev.target.closest('.umd button'))d.removeAttribute('open')});const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
 if(a=='tab'){st.v=id;st.msg='';if(id!='layout')st.mapR=''}
-else if(a=='eqm'){st.eqMode=id=='layout'?'layout':'list';lsSet('eqmode',st.eqMode);st.v=st.eqMode;st.msg='';if(st.v!='layout')st.mapR=''}
-else if(a=='eqback'){st.v=st.eqMode||'list';st.msg=''}
+else if(a=='eqm'){st.eqMode=id=='list'?'list':'layout';lsSet('eqmode2',st.eqMode);st.v=st.eqMode;st.msg='';if(st.v!='layout')st.mapR=''}
+else if(a=='eqback'){st.v=st.eqMode||'layout';st.msg=''}
 else if(a=='amode'){st.mode=id;st.am=''}
 else if(a=='lo'){setTok('');myId=myName='';isAdmin=false;resetData();st.v='home';st.modal=null;st.msg=''}
 else if(a=='pwm'){st.modal={t:'pw'};st.pm=''}
@@ -958,7 +982,8 @@ else if(a=='hfree'){st.v='list';st.q='';st.lst='free';st.msg=''}
 else if(a=='hqall'){st.v='list';st.q=st.hq||'';st.lst='';st.msg=''}
 else if(a=='lstf'){st.lst=st.lst==id?'':id}
 else if(a=='lclr'){st.q='';st.lst=''}
-else if(a=='rgo2'){st.v='list';st.eqMode='list';lsSet('eqmode','list');st.q='';st.lst='';st.msg='';st.rf=id;st.mapR=''}
+else if(a=='qclr'){st.q='';if(st.v=='layout')st.mapR=''}
+else if(a=='rgo2'){st.v='list';st.eqMode='list';lsSet('eqmode2','list');st.q='';st.lst='';st.msg='';st.rf=id;st.mapR=''}
 else if(a=='fvclr'){st.fv={};st.fvAuto=false}
 else if(a=='fvfill'){const e=cur(),p=e?fvLoad(e.id):null;st.fv={};st.fvAuto=false;if(p&&e)(e.fields||[]).forEach(f=>{if(p[f.k]!=null&&p[f.k]!=='')st.fv[f.k]=p[f.k]});if(Object.keys(st.fv).length)st.fvAuto=true}
 else if(a=='reopen'){if(st.modal&&st.modal.t=='cancel'){const r=RS.find(x=>x.id==st.modal.id);st.modal.edit=!st.modal.edit;st.rem='';if(st.modal.edit&&r){st.red=r.date;st.res=r.s;st.reed=rEd(r);st.ree=r.e}}}
@@ -1043,7 +1068,7 @@ if(m=='stf'||m=='stt'){if(v){st[m=='stf'?'sf':'sx']=v;render()}return}
 if(m=='status'){if(!isAdmin)return;return run(async()=>{const r=await call('updEquip',ev.target.dataset.id,{st:v});if(r.err)st.msg=bad(r.err)})}
 if(m=='room'){const f=EQ.find(x=>roomOf(x)==v);if(f){st.eq=f.id;st.msg='';st.anc=null;st.date='';st.sl1=0;st.slx=[];st.sla=st.slb='';gKey=''}}
 if(m=='eq'){st.eq=v;st.msg='';st.anc=null;st.date='';st.sl1=0;st.slx=[];st.sla=st.slb='';gKey=''}render()});
-document.addEventListener('input',ev=>{const i=ev.target.id,v=ev.target.value;if(i=='q'){st.q=v;$('#list').innerHTML=listHTML()}else if(i=='hq'){st.hq=v;const h=$('#hqr');if(h)h.innerHTML=homeSearchHTML()}else if(i=='uq'){st.uq=v;const u=$('#usrl');if(u)u.innerHTML=usrListHTML()}else if(i=='eqq'){st.eqq=v;const l=$('#eqml');if(l)l.innerHTML=admEqListHTML()}else if(i=='slx_d')st.slxd=v;else if(i=='re_d')st.red=v;else if(i=='re_ed')st.reed=v;else if(i=='au')st.au=v;else if(i=='ap')st.ap=v;else if(i=='aph')st.aph=v;else if(i=='aem')st.aem=v;else if(i=='an'){st.an=v;if(st.v=='admin')st.ke.n=v}else if(i=='ac')st.ke.c=v;else if(i=='al')st.ke.l=v;else if(i=='af')st.ke.f=v;else if(i=='am')st.ke.m=v;else if(i=='aaf')st.aaf=v;else if(i=='rn')st.rn=v;else if(i=='rph')st.rph=v;else if(i=='rp1')st.rp1=v;else if(i=='rp2')st.rp2=v;else if(i&&i.startsWith('f_'))st.fv[i.slice(2)]=v;else if(i&&i.startsWith('fl_'))st.fe.list[+i.slice(3)].label=v;else if(i&&i.startsWith('fp_'))st.fe.list[+i.slice(3)].ph=v;else if(i=='iq_s')st.iv.s=v;else if(i=='fb_s')st.fbs=v;else if(i=='fb_m')st.fbm=v;else if(i=='iq_m')st.iv.m=v;else if(i&&i.startsWith('rp_'))st.rv[i.slice(3)]=v});
+document.addEventListener('input',ev=>{const i=ev.target.id,v=ev.target.value;if(i=='q'){st.q=v;const qc=$('#qclr');if(qc)qc.style.display=v?'':'none';if(st.v=='layout')syncMapSearch();else{const l=$('#list');if(l)l.innerHTML=listHTML()}}else if(i=='hq'){st.hq=v;const h=$('#hqr');if(h)h.innerHTML=homeSearchHTML()}else if(i=='uq'){st.uq=v;const u=$('#usrl');if(u)u.innerHTML=usrListHTML()}else if(i=='eqq'){st.eqq=v;const l=$('#eqml');if(l)l.innerHTML=admEqListHTML()}else if(i=='slx_d')st.slxd=v;else if(i=='re_d')st.red=v;else if(i=='re_ed')st.reed=v;else if(i=='au')st.au=v;else if(i=='ap')st.ap=v;else if(i=='aph')st.aph=v;else if(i=='aem')st.aem=v;else if(i=='an'){st.an=v;if(st.v=='admin')st.ke.n=v}else if(i=='ac')st.ke.c=v;else if(i=='al')st.ke.l=v;else if(i=='af')st.ke.f=v;else if(i=='am')st.ke.m=v;else if(i=='aaf')st.aaf=v;else if(i=='rn')st.rn=v;else if(i=='rph')st.rph=v;else if(i=='rp1')st.rp1=v;else if(i=='rp2')st.rp2=v;else if(i&&i.startsWith('f_'))st.fv[i.slice(2)]=v;else if(i&&i.startsWith('fl_'))st.fe.list[+i.slice(3)].label=v;else if(i&&i.startsWith('fp_'))st.fe.list[+i.slice(3)].ph=v;else if(i=='iq_s')st.iv.s=v;else if(i=='fb_s')st.fbs=v;else if(i=='fb_m')st.fbm=v;else if(i=='iq_m')st.iv.m=v;else if(i&&i.startsWith('rp_'))st.rv[i.slice(3)]=v});
 function zoomStep(d){const m=st.modal;if(!m||m.t!='zoom')return;const q=EQ.find(x=>x.id==m.eq),n=q?phs(q).length:0;if(n<2)return;m.i=(m.i+d+n)%n}
 document.addEventListener('change',async ev=>{if(ev.target.id=='evf_file'&&ev.target.files&&ev.target.files[0]&&st.evf){const f=ev.target.files[0];ev.target.value='';try{const u=await shrink(f);st.evf={...st.evf,...evRead(),img:u,rm:false}}catch(e){st.evm=bad('Could not read that image.')}render()}});
 document.addEventListener('change',ev=>{if(ev.target.id=='phf'&&ev.target.files&&ev.target.files.length){const fl=[...ev.target.files];ev.target.value='';uploadPhotos(fl)}else if(ev.target.id=='re_s')st.res=+ev.target.value;else if(ev.target.id=='re_e')st.ree=+ev.target.value});
