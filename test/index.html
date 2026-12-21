@@ -879,7 +879,7 @@ ${ro?'<p class="mut">View only.</p>':e.st!='Available'?`<p class="bad">This equi
 return`<div class="msg">${st.msg}</div><div class="slw"><div class="slpic">${svg}<div class="sllg"><span><i style="background:#ddd6fe;border-color:#6d28d9"></i>In use today</span><span><i style="background:#fde68a;border-color:#b45309"></i>Reserved</span><span><i></i>Free</span><span><i style="border-color:#2563eb;border-width:3px"></i>Selected</span></div><div class="slls">${today}</div></div><div class="slpn">${pn}</div></div>`}
 /* Home notice: tomorrows events (highlighted) and other events in the next 7 days, 2 at a time, sliding every 5 seconds */
 const hnp=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hnp'))||52;/* header notice: height of one page (2 events) */
-const NCAT={sem:[CATS.sem[0],'#15803d','#dcfce7'],edu:[CATS.edu[0],'#1d4ed8','#dbeafe'],inst:[CATS.inst[0],'#b45309','#fef3c7'],mnt:[CATS.mnt[0],'#6d28d9','#ede9fe'],demo:[CATS.demo[0],'#115e59','#ccfbf1']},NIDX={};let NTIMER=0;
+const NCAT={sem:[CATS.sem[0],'#15803d','#dcfce7'],edu:[CATS.edu[0],'#1d4ed8','#dbeafe'],inst:[CATS.inst[0],'#b45309','#fef3c7'],mnt:[CATS.mnt[0],'#be185d','#fce7f3'],demo:[CATS.demo[0],'#115e59','#ccfbf1']},NIDX={};let NTIMER=0;
 function headNotice(){const T=td(),TM=add(T,1),W2=add(T,7),now=Date.now(),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const ok=e=>true,key=e=>e.d+(e.ad?' 00':' '+(e.s||'00:00')),endMs=e=>e.ad?atMs(e.d,24):new Date(e.d+'T'+(e.e||e.s||'23:59')+':00+09:00').getTime();
 const L=EV.filter(e=>ok(e)&&e.d>=T&&e.d<=W2).sort((a,b)=>key(a).localeCompare(key(b))),tdy=L.filter(e=>e.d==T),up=L.filter(e=>e.d!=T);
