@@ -235,20 +235,22 @@ table.ut td,table.ut th{overflow:hidden;text-overflow:ellipsis;white-space:nowra
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 #lay .rh{position:absolute;background:transparent;transition:background .15s ease,box-shadow .15s ease,opacity .15s ease}
 #lay .rh.has{cursor:pointer}
-#lay .rh.st-free{background:rgba(22,163,74,.2)}
-#lay .rh.st-free:hover,#lay .rh.st-free.sel{background:rgba(22,163,74,.32)}
-#lay .rh.st-na{background:rgba(217,119,6,.24)}
-#lay .rh.st-na:hover,#lay .rh.st-na.sel{background:rgba(217,119,6,.36)}
-#lay .rh.st-busy{background:rgba(30,58,138,.2)}
-#lay .rh.st-busy:hover,#lay .rh.st-busy.sel{background:rgba(30,58,138,.32)}
-#lay .rh.has:hover{box-shadow:inset 0 0 0 2px rgba(37,99,235,.45)}
-#lay .rh.sel,#lay .rh.sel:hover{box-shadow:inset 0 0 0 2px var(--ac)}
+/* room status: a stronger fill plus a solid 2 px edge in the status color; Unavailable is also striped, so it does not depend on green vs amber */
+#lay .rh.st-free{--e:var(--ok);background:rgba(22,163,74,.38)}
+#lay .rh.st-free:hover,#lay .rh.st-free.sel{background:rgba(22,163,74,.5)}
+#lay .rh.st-na{--e:var(--warn);background:repeating-linear-gradient(45deg,rgba(217,119,6,.55) 0 5px,rgba(217,119,6,.2) 5px 10px)}
+#lay .rh.st-na:hover,#lay .rh.st-na.sel{background:repeating-linear-gradient(45deg,rgba(217,119,6,.68) 0 5px,rgba(217,119,6,.3) 5px 10px)}
+#lay .rh.st-busy{--e:var(--navy);background:rgba(30,58,138,.36)}
+#lay .rh.st-busy:hover,#lay .rh.st-busy.sel{background:rgba(30,58,138,.48)}
+#lay .rh.has{box-shadow:inset 0 0 0 2px var(--e)}
+#lay .rh.has:hover{box-shadow:inset 0 0 0 3px var(--e)}
+#lay .rh.sel,#lay .rh.sel:hover{box-shadow:inset 0 0 0 3px var(--ac),inset 0 0 0 5px var(--card)}
 #lay .rh.hit{background:rgba(37,99,235,.26);box-shadow:inset 0 0 0 2.5px var(--ac);z-index:2}
 #lay .rh.hit:hover,#lay .rh.hit.sel{background:rgba(37,99,235,.36);box-shadow:inset 0 0 0 3px var(--ac-d)}
 #lay .rh.dim{background:rgba(15,23,42,.08);opacity:.4;box-shadow:none}
 #lay .rh.dim:hover{opacity:.75;box-shadow:inset 0 0 0 2px rgba(37,99,235,.35)}
 #lay .rh.dim.sel{opacity:.85;box-shadow:inset 0 0 0 2px var(--ac)}
-.fpb{position:absolute;transform:translate(calc(-100% - 4px),4px);pointer-events:none;font-size:var(--fs-xs);font-weight:700;line-height:1.1;padding:2px 5px;border-radius:999px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(15,23,42,.2);white-space:nowrap;transition:opacity .15s ease}
+.fpb{position:absolute;transform:translate(calc(-100% - 4px),4px);pointer-events:none;font-size:var(--fs-s);font-weight:700;line-height:1.1;padding:2px 5px;border-radius:999px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(15,23,42,.2);white-space:nowrap;transition:opacity .15s ease}
 .fpb.free{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
 .fpb.na{background:var(--warn-bg);color:var(--warn-d);border-color:var(--warn-bd)}
 .fpb.busy{background:var(--ac-bg);color:var(--navy);border-color:var(--ac-bd)}
@@ -256,10 +258,10 @@ table.ut td,table.ut th{overflow:hidden;text-overflow:ellipsis;white-space:nowra
 .fpb.dim{opacity:.25}
 .fplg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px;padding:6px 12px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-l);font-size:var(--fs-m);color:var(--tx)}
 .fplg>span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.fplg i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--bd2)}
-.fplg i.free{background:rgba(22,163,74,.3);border-color:var(--ok)}
-.fplg i.na{background:rgba(217,119,6,.34);border-color:var(--warn)}
-.fplg i.busy{background:rgba(30,58,138,.3);border-color:var(--navy)}
+.fplg i{display:inline-block;width:16px;height:16px;border-radius:3px;border:2px solid var(--bd2)}
+.fplg i.free{background:rgba(22,163,74,.38);border-color:var(--ok)}
+.fplg i.na{background:repeating-linear-gradient(45deg,rgba(217,119,6,.55) 0 3px,rgba(217,119,6,.2) 3px 6px);border-color:var(--warn)}
+.fplg i.busy{background:rgba(30,58,138,.36);border-color:var(--navy)}
 .mpw{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:14px;align-items:stretch}
 .mpmap{padding:10px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-l)}
 .mpside{position:relative;min-height:0}
@@ -279,7 +281,10 @@ table.ut td,table.ut th{overflow:hidden;text-overflow:ellipsis;white-space:nowra
 .mprow>button{height:var(--h-s);padding:0 12px;font-size:var(--fs-s);font-weight:700;flex:none}
 .mpempty{padding:24px 12px;text-align:center;color:var(--mut);font-size:var(--fs-m)}
 @media(max-width:900px){.mpw{grid-template-columns:1fr}.mpside{position:static}#mapp{position:static;inset:auto;overflow:visible}.mplist{overflow:visible;padding-right:0}}
-@media(max-width:640px){.fpb{transform:translate(calc(-100% - 2px),2px);padding:1px 4px}}
+@media(max-width:640px){.fpb{transform:translate(calc(-100% - 2px),2px);padding:1px 4px;font-size:var(--fs-m)}}
+/* phones, Reserve grid: a narrow time column (09-10) and a narrower table, so about 4 days show instead of 2.5; taller rows for tapping */
+.g th.d .ts{display:none}
+@media(max-width:640px){.gtw,table.g{min-width:568px}.g th.d{width:64px;min-width:64px;font-size:var(--fs-m)}.g th.d .tl{display:none}.g th.d .ts{display:inline}.g td{height:44px}.g thead th{white-space:normal;line-height:1.2}.g td.busy{white-space:normal}.g td.busy .bn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15;overflow-wrap:anywhere}.g td.busy[rowspan="1"] .af{display:none}.g .cn .cd{right:4px}.g .cn .ct{left:4px}.g .cn{font-size:var(--fs-xs)}}
 .hqbar{margin:0 0 12px;gap:8px}
 .hqrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hqrow input{flex:1 1 220px;min-width:0;margin:0}
@@ -547,8 +552,8 @@ const picker=()=>{const e=cur(),rm=e?roomOf(e):'';return`<div class="pk"><label 
 const CALI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10zm2 2v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z" fill="currentColor"/></svg>';
 function grid(e,ro){ro=ro||myObs;const days=Array.from({length:7},(_,i)=>add(st.ws,i)),T=td(),rs=eqRes(e);
 const head='<thead><tr><th class="d" style="padding:0"><div class="cn"><span class="cd">Date</span><span class="ct">Time</span></div></th>'+days.map((d,i)=>`<th class="${d==T?'today':''}${i==6?' lc':''}">${d.slice(5)} (${W[new Date(d+'T00:00:00').getDay()]})</th>`).join('')+'</tr></thead>';
-const body='<tbody>'+Array.from({length:24},(_,h)=>`<tr data-h="${h}"><th class="d">${hr(h)} ~ ${hr(h+1)}</th>`+days.map((d,i)=>{const tm=atMs(d,h),r=rs.find(r=>tm>=rS(r)&&tm<rE(r)),lc=i==6?' lc':'';
-if(r){const s0=d==r.date?r.s:0,e0=d==rEd(r)?r.e:24;if(s0!=h)return'';const own=!r.pend&&(r.u==myId||isAdmin||r.mg);return`<td class="busy${own?' own':''}${ended(r)?' pastr':''}${d!=r.date?' cont':''}${r.pend?' pend':''}${lc}" rowspan="${e0-s0}" ${own?`data-a="rc" data-id="${r.id}"`:''} ${own?`data-tip="${esc(tipHTML(r))}"`:`title="${esc((r.name||'')+(r.a?' · '+affS(r.a):'')+(multi(r)?' · '+r.date.slice(5)+' '+hr(r.s)+' ~ '+rEd(r).slice(5)+' '+hr(r.e):''))}"`}>${esc(r.name||'-')}${r.a?'<span class="af">'+esc(affS(r.a))+'</span>':''}</td>`}
+const body='<tbody>'+Array.from({length:24},(_,h)=>`<tr data-h="${h}"><th class="d"><span class="tl">${hr(h)} ~ ${hr(h+1)}</span><span class="ts">${hr(h).slice(0,2)}-${hr(h+1).slice(0,2)}</span></th>`+days.map((d,i)=>{const tm=atMs(d,h),r=rs.find(r=>tm>=rS(r)&&tm<rE(r)),lc=i==6?' lc':'';
+if(r){const s0=d==r.date?r.s:0,e0=d==rEd(r)?r.e:24;if(s0!=h)return'';const own=!r.pend&&(r.u==myId||isAdmin||r.mg);return`<td class="busy${own?' own':''}${ended(r)?' pastr':''}${d!=r.date?' cont':''}${r.pend?' pend':''}${lc}" rowspan="${e0-s0}" ${own?`data-a="rc" data-id="${r.id}"`:''} ${own?`data-tip="${esc(tipHTML(r))}"`:`title="${esc((r.name||'')+(r.a?' · '+affS(r.a):'')+(multi(r)?' · '+r.date.slice(5)+' '+hr(r.s)+' ~ '+rEd(r).slice(5)+' '+hr(r.e):''))}"`}><span class="bn">${esc(r.name||'-')}</span>${r.a?'<span class="af">'+esc(affS(r.a))+'</span>':''}</td>`}
 const pa=atMs(d,h)+36e5<=Date.now(),sel=!pa&&!ro&&!!st.date&&tm>=atMs(st.date,st.s)&&tm<selE();return`<td class="free${pa?' past':''}${sel?' sel':''}${lc}" ${!pa&&!ro&&e.st=='Available'?`data-a="cell" data-d="${d}" data-h="${h}"`:''}></td>`}).join('')+'</tr>').join('')+'</tbody>';
 return`<div class="row gtop" style="justify-content:flex-start;gap:14px"><div class="gnav"><button data-a="wk" data-id="-3" title="Show 3 days earlier">◀ 3 days</button><button data-a="wk" data-id="0" title="Start from today">Today</button><button data-a="wk" data-id="3" title="Show 3 days later">3 days ▶</button><span class="gdp" title="Jump to a date"><button type="button" tabindex="-1" aria-hidden="true">${CALI}</button><input type="date" id="gdi" data-m="gday" value="${st.ws}" aria-label="Pick a day"></span></div>${ro?`<span class="wkr">${days[0]} ~ ${days[6]}</span>`:`<span class="selbox">${selInfo()||'<span class="mut">No time selected</span>'}</span>`}<div class="lg" style="margin-left:auto;font-size:var(--fs-m);font-weight:600"><span><i></i>Free</span><span><i style="background:var(--busy)"></i>Reserved</span>${ro?'':'<span><i style="background:var(--sel)"></i>Selected</span><button class="p" data-a="book" style="padding:8px 22px;font-size:var(--fs-b);font-weight:700">Reserve</button>'}</div></div><div class="gw"><div class="gtw"><table class="g">${head}${body}</table><div class="nowln" aria-hidden="true" style="display:none"></div></div></div>`}
 const flds=(e,rs)=>{const b=((e&&e.fields)||[]).map(f=>({k:f.k,label:f.label})),ks=new Set(b.map(f=>f.k));(rs||[]).forEach(r=>Object.keys(r.x||{}).forEach(k=>{if(!ks.has(k)){ks.add(k);b.push({k,label:(r.xl||{})[k]||k})}}));return b};
